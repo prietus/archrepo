@@ -260,6 +260,13 @@ use_max_tag = true
 prefix = "v"
 exclude_regex = ".*-(rc|beta|alpha|dev|pre|nightly).*"
 
+[docklet]
+source = "github"
+github = "prietus/docklet"
+use_max_tag = true
+prefix = "v"
+exclude_regex = ".*-(rc|beta|alpha|dev|pre|nightly).*"
+
 [luna]
 source = "github"
 github = "prietus/luna"
