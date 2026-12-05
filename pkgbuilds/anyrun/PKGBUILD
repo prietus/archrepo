@@ -51,6 +51,8 @@ sha256sums=(
 prepare() {
   for ((i = ${#_pkgsrc[@]} - 1; i >= 0; i--)); do
     pushd "${_pkgsrc[i]}" > /dev/null
+    # upstream Cargo.lock lags behind the workspace version bump (as in the AUR)
+    cargo update --workspace
     cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
     popd > /dev/null
   done

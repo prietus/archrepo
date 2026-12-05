@@ -149,6 +149,12 @@ github = "caelestia-dots/cli"
 use_max_tag = true
 prefix = "v"
 
+# VCS: a dependency of caelestia-shell since 2.4.0, so before it.
+[qt6-m3shapes-git]
+source = "git"
+git = "https://github.com/soramanew/m3shapes.git"
+use_commit = true
+
 [caelestia-shell]
 source = "github"
 github = "caelestia-dots/shell"
