@@ -17,27 +17,6 @@ gitea = "nathawat/howdy-next"
 use_max_tag = true
 prefix = "v"
 
-[aur-guard-bin]
-source = "github"
-github = "prietus/aur-guard"
-use_max_tag = true
-prefix = "v"
-exclude_regex = ".*-(rc|beta|alpha|dev|pre|nightly).*"
-
-[ipeek-bin]
-source = "github"
-github = "prietus/peek"
-use_max_tag = true
-prefix = "v"
-exclude_regex = ".*-(rc|beta|alpha|dev|pre|nightly).*"
-
-[jlfine-bin]
-source = "github"
-github = "prietus/jlfine"
-use_max_tag = true
-prefix = "v"
-exclude_regex = ".*-(rc|beta|alpha|dev|pre|nightly).*"
-
 [livefetch-bin]
 source = "github"
 github = "prietus/livefetch"
@@ -48,13 +27,6 @@ exclude_regex = ".*-(rc|beta|alpha|dev|pre|nightly).*"
 [mopytui-bin]
 source = "github"
 github = "prietus/mopytui"
-use_max_tag = true
-prefix = "v"
-exclude_regex = ".*-(rc|beta|alpha|dev|pre|nightly).*"
-
-[murmur-bin]
-source = "github"
-github = "prietus/murmur"
 use_max_tag = true
 prefix = "v"
 exclude_regex = ".*-(rc|beta|alpha|dev|pre|nightly).*"
@@ -177,7 +149,7 @@ git = "https://github.com/prietus/lsimg.git"
 use_commit = true
 
 # Own package: prebuilt -bin from GitHub release assets (URLs derive from $pkgver, so a new
-# tag auto-bumps + re-checksums). Tracked by tags like murmur-bin.
+# tag auto-bumps + re-checksums). Tracked by tags like irkt-bin.
 [irkt-bin]
 source = "github"
 github = "prietus/irkt"
@@ -186,7 +158,7 @@ prefix = "v"
 exclude_regex = ".*-(rc|beta|alpha|dev|pre|nightly).*"
 
 # Own package: prebuilt -bin (GTK4 frontend). Release binary + GitHub archive tarball for
-# the .desktop/icons; all URLs derive from $pkgver. Tracked by tags like murmur-bin.
+# the .desktop/icons; all URLs derive from $pkgver. Tracked by tags like irkt-bin.
 [iperfgtk-bin]
 source = "github"
 github = "prietus/iperfgtk"
@@ -195,13 +167,29 @@ prefix = "v"
 exclude_regex = ".*-(rc|beta|alpha|dev|pre|nightly).*"
 
 # Own package: prebuilt -bin (GTK4 nmap frontend). Release binary + GitHub archive tarball
-# for the .desktop/icons; all URLs derive from $pkgver. Tracked by tags like murmur-bin.
+# for the .desktop/icons; all URLs derive from $pkgver. Tracked by tags like irkt-bin.
 [nmapgtk-bin]
 source = "github"
 github = "prietus/nmapgtk"
 use_max_tag = true
 prefix = "v"
 exclude_regex = ".*-(rc|beta|alpha|dev|pre|nightly).*"
+
+# Own package: prebuilt -bin of the AUR helper (release tarballs for x86_64 + aarch64; URLs
+# derive from $pkgver, so a new tag auto-bumps + re-checksums). Replaces aur-guard-bin.
+[aurgus-bin]
+source = "github"
+github = "prietus/aurgus"
+use_max_tag = true
+prefix = "v"
+exclude_regex = ".*-(rc|beta|alpha|dev|pre|nightly).*"
+
+# Own package: MPD terminal client in Rust. No tags/releases upstream, so VCS: compiled
+# from source with cargo, rebuild on any new commit. pkgver() = Cargo version.r<count>.g<hash>.
+[venus-git]
+source = "git"
+git = "https://github.com/prietus/venus.git"
+use_commit = true
 
 # python-dlib LAST on purpose: it's the heaviest build (boost/cmake/pybind11) and has
 # OOM'd before. Building it last means an OOM-kill of the pod can't block the lighter

@@ -23,7 +23,7 @@ This instance is running and serving packages right now:
 | **Public key** | <https://archrepo.priet.us/archrepo-signing-key.pub> |
 
 The packages it builds and signs are exactly the directories under `pkgbuilds/`
-(murmur-bin, the caelestia stack, quickshell-git, syshud, the plymouth theme, etc.).
+(irkt-bin, the caelestia stack, quickshell-git, syshud, the plymouth theme, etc.).
 
 ### Enable it on an Arch client
 
